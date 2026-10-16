@@ -1,0 +1,53 @@
+import fs from "node:fs";
+import path from "node:path";
+import Image from "next/image";
+import type { ImageRef } from "@/types/common";
+
+interface Props {
+  image: ImageRef;
+  sizes?: string;
+  priority?: boolean;
+  className?: string;
+}
+
+function exists(src: string) {
+  try {
+    return fs.existsSync(path.join(process.cwd(), "public", src));
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Fills its (relatively positioned) parent. If the file isn't in /public yet,
+ * renders an honest, labelled placeholder instead of a broken image.
+ */
+export function ImageSlot({ image, sizes = "100vw", priority, className = "" }: Props) {
+  if (exists(image.src)) {
+    return (
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        sizes={sizes}
+        priority={priority}
+        className={`object-cover ${className}`}
+      />
+    );
+  }
+  return (
+    <div
+      role="img"
+      aria-label={`${image.alt} (placeholder image)`}
+      className={`absolute inset-0 flex items-end justify-start border border-dashed border-border bg-card p-4 ${className}`}
+      style={{
+        backgroundImage:
+          "repeating-linear-gradient(135deg, transparent 0 14px, hsl(0 0% 11%) 14px 15px)",
+      }}
+    >
+      <span className="label !text-[0.65rem] !tracking-[0.12em] break-words">
+        {image.label ?? "Placeholder image"}
+      </span>
+    </div>
+  );
+}
