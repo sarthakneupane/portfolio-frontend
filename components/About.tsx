@@ -17,7 +17,7 @@ export function AboutIntro() {
           </h2>
           <div className="mt-8 max-w-xl space-y-4 text-lg leading-relaxed text-muted-foreground">
             <p>
-              I&apos;m an IT student and multidisciplinary creator from Biratnagar, Nepal. My interests span
+              I&apos;m an IT student and multi-disciplinary creator from Biratnagar, Nepal. My interests span
               software development, interface design, video editing, graphic design, and travel.
             </p>
             <p>
