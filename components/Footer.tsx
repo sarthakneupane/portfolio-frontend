@@ -1,24 +1,17 @@
 import Link from "next/link";
-import { site } from "@/data/site";
+import { getSite } from "@/lib/api";
 import { SocialLinks } from "./SocialLinks";
 
-const links = [
-  { label: "Work", href: "/work" },
-  { label: "Travel", href: "/travel" },
-  { label: "Notes", href: "/notes" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
+export async function Footer() {
+  const { site, navLinks, copy } = await getSite();
+  const links = navLinks.filter((l) => l.href !== "/");
 
-export function Footer() {
   return (
     <footer className="border-t border-border bg-black">
       <div className="mx-auto grid max-w-[1280px] gap-10 px-5 py-14 md:grid-cols-2 md:px-8">
         <div>
-          <p className="font-display text-2xl font-extrabold tracking-tight">SARTHAK NEUPANE</p>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Developer · Designer · Visual Editor · Traveler
-          </p>
+          <p className="font-display text-2xl font-extrabold tracking-tight">{site.name.toUpperCase()}</p>
+          <p className="mt-2 text-sm text-muted-foreground">{copy.footer.tagline}</p>
           <a href={`mailto:${site.email}`} className="link-arrow mt-6 inline-block">
             {site.email}
           </a>
@@ -39,7 +32,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-border py-5 text-center text-xs text-muted-foreground">
-        © 2026 Sarthak Neupane
+        {copy.footer.copyright}
       </div>
     </footer>
   );

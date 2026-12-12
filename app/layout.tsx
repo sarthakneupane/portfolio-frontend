@@ -5,29 +5,33 @@ import { Cursor } from "@/components/Cursor";
 import { Footer } from "@/components/Footer";
 import { MotionProvider } from "@/components/Motion";
 import { Navbar } from "@/components/Navbar";
-import { site } from "@/data/site";
+import { getSite } from "@/lib/api";
 
 const syne = Syne({ variable: "--font-syne", subsets: ["latin"], weight: ["600", "800"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["300", "400", "500"] });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: { default: site.title, template: `%s — ${site.name}` },
-  description: site.description,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    title: site.title,
+export async function generateMetadata(): Promise<Metadata> {
+  const { site } = await getSite();
+  return {
+    metadataBase: new URL(site.url),
+    title: { default: site.title, template: `%s — ${site.name}` },
     description: site.description,
-    url: "/",
-  },
-  twitter: { card: "summary_large_image", title: site.title, description: site.description },
-};
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "website",
+      siteName: site.name,
+      title: site.title,
+      description: site.description,
+      url: "/",
+    },
+    twitter: { card: "summary_large_image", title: site.title, description: site.description },
+  };
+}
 
 export const viewport: Viewport = { themeColor: "#0f0f0f" };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const { site, navLinks, copy } = await getSite();
   return (
     <html lang="en" className={`${syne.variable} ${inter.variable}`}>
       <body className="flex min-h-screen flex-col">
@@ -35,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <MotionProvider>
-          <Navbar />
+          <Navbar shortName={site.shortName} name={site.name} links={navLinks} cta={copy.nav.cta} />
           <main id="main" className="flex-1">
             {children}
           </main>

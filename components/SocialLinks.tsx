@@ -1,7 +1,8 @@
-import { site } from "@/data/site";
+import { getSite } from "@/lib/api";
 
-/** Renders real links when `url` is set in data/site.ts, otherwise an honest "soon" label. */
-export function SocialLinks({ className = "" }: { className?: string }) {
+/** Renders real links when a URL is set in the admin, otherwise an honest "soon" label. */
+export async function SocialLinks({ className = "" }: { className?: string }) {
+  const { site } = await getSite();
   return (
     <ul className={`flex flex-wrap gap-x-6 gap-y-2 ${className}`}>
       {site.socials.map((s) => (
@@ -11,7 +12,7 @@ export function SocialLinks({ className = "" }: { className?: string }) {
               {s.label}
             </a>
           ) : (
-            <span className="text-sm opacity-60" title="Add the URL in data/site.ts">
+            <span className="text-sm opacity-60" title="Link coming soon">
               {s.label} <span className="text-xs">(soon)</span>
             </span>
           )}

@@ -5,9 +5,15 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { navLinks, site } from "@/data/site";
 
-export function Navbar() {
+interface NavbarProps {
+  shortName: string;
+  name: string;
+  links: { label: string; href: string }[];
+  cta: string;
+}
+
+export function Navbar({ shortName, name, links, cta }: NavbarProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -43,12 +49,12 @@ export function Navbar() {
           aria-label="Primary"
           className="mx-auto flex h-full max-w-[1280px] items-center justify-between px-5 md:px-8"
         >
-          <Link href="/" className="font-display text-xl font-extrabold tracking-tight" aria-label="Sarthak Neupane — home">
-            {site.shortName}
+          <Link href="/" className="font-display text-xl font-extrabold tracking-tight" aria-label={`${name} — home`}>
+            {shortName}
           </Link>
 
           <ul className="hidden items-center gap-8 lg:flex">
-            {navLinks.map((l) => (
+            {links.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
@@ -68,7 +74,7 @@ export function Navbar() {
               href="/contact"
               className="hidden bg-primary px-5 py-2.5 text-xs font-medium tracking-[0.14em] text-primary-foreground transition-opacity hover:opacity-85 sm:inline-block"
             >
-              LET&apos;S CONNECT
+              {cta}
             </Link>
             <button
               type="button"
@@ -98,7 +104,7 @@ export function Navbar() {
             transition={{ duration: 0.3 }}
           >
             <div className="flex h-[72px] items-center justify-between">
-              <span className="font-display text-xl font-extrabold">{site.shortName}</span>
+              <span className="font-display text-xl font-extrabold">{shortName}</span>
               <button
                 type="button"
                 className="flex h-11 w-11 items-center justify-center"
@@ -109,7 +115,7 @@ export function Navbar() {
               </button>
             </div>
             <ul className="mt-8 flex flex-1 flex-col gap-2">
-              {navLinks.map((l, i) => (
+              {links.map((l, i) => (
                 <motion.li
                   key={l.href}
                   initial={{ opacity: 0, x: -20 }}
@@ -133,7 +139,7 @@ export function Navbar() {
               onClick={() => setOpen(false)}
               className="bg-primary px-6 py-4 text-center text-sm font-medium tracking-[0.14em] text-primary-foreground"
             >
-              LET&apos;S CONNECT
+              {cta}
             </Link>
           </motion.div>
         )}

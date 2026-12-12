@@ -10,12 +10,17 @@ import { Projects } from "@/components/Projects";
 import { Services } from "@/components/Services";
 import { TechStack } from "@/components/TechStack";
 import { TravelTeaser } from "@/components/TravelJournal";
-import { site } from "@/data/site";
+import { getSite } from "@/lib/api";
 
-export default function Home() {
+export default async function Home() {
+  const { site, copy } = await getSite();
   return (
     <>
-      <Hero portrait={<ImageSlot image={site.portrait} sizes="(min-width: 768px) 34vw, 70vw" priority />} />
+      <Hero
+        portrait={<ImageSlot image={site.portrait} sizes="(min-width: 768px) 34vw, 70vw" priority />}
+        name={site.name}
+        copy={copy.hero}
+      />
       <AboutIntro />
       <Services />
       <Marquee />
