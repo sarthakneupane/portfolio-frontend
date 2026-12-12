@@ -15,12 +15,18 @@ import type { TravelStory } from "@/types/travel";
  */
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "");
 
+/** Max time to wait for the API before treating it as unreachable and falling back to local data. */
+const REQUEST_TIMEOUT_MS = 5000;
+
 type ApiResult = { ok: true; data: unknown } | { ok: false; status: number };
 
 async function request(path: string): Promise<ApiResult> {
   if (!API_BASE_URL) return { ok: false, status: 0 };
   try {
-    const res = await fetch(`${API_BASE_URL}${path}`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${API_BASE_URL}${path}`, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
     if (!res.ok) {
       if (res.status !== 404) console.error(`[api] GET ${path} → ${res.status}`);
       return { ok: false, status: res.status };
