@@ -1,14 +1,14 @@
-import { getProjects } from "@/lib/api";
+import { getProjects, getSite } from "@/lib/api";
 import { ImageSlot } from "./ImageSlot";
 import { Reveal, ZoomFrame } from "./Motion";
 import { Container, SectionHeading } from "./ui";
 
 export async function Projects() {
-  const projects = await getProjects();
+  const [projects, { copy }] = await Promise.all([getProjects(), getSite()]);
   return (
     <section id="work" className="py-24 md:py-32">
       <Container>
-        <SectionHeading label="SELECTED WORK" title="Things I've built." />
+        <SectionHeading label={copy.projects.label} title={copy.projects.title} />
         <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
           {projects.map((p, i) => (
             <Reveal as="article" key={p.slug} className={i % 2 === 1 ? "md:mt-24" : ""}>

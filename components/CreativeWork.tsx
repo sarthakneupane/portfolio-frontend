@@ -1,15 +1,16 @@
-import { creativeItems } from "@/data/projects";
+import { getSite } from "@/lib/api";
 import { ImageSlot } from "./ImageSlot";
 import { Reveal, ZoomFrame } from "./Motion";
 import { Container, SectionHeading } from "./ui";
 
 const aspect = { tall: "aspect-[3/4]", wide: "aspect-[16/10]", square: "aspect-square" } as const;
 
-export function CreativeWork() {
+export async function CreativeWork() {
+  const { creativeItems, copy } = await getSite();
   return (
     <section id="creative" className="border-t border-border py-24 md:py-32">
       <Container>
-        <SectionHeading label="CREATIVE STUDIO" title="Beyond code." />
+        <SectionHeading label={copy.creative.label} title={copy.creative.title} />
         <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
           {creativeItems.map((c, i) => (
             <Reveal key={c.id} delay={(i % 3) * 0.08} className="group mb-6 break-inside-avoid">

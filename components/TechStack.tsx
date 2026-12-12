@@ -1,12 +1,13 @@
-import { skillGroups } from "@/data/skills";
+import { getSite } from "@/lib/api";
 import { Reveal } from "./Motion";
 import { Container, SectionHeading } from "./ui";
 
-export function TechStack() {
+export async function TechStack() {
+  const { skillGroups, copy } = await getSite();
   return (
     <section className="border-t border-border py-24 md:py-32">
       <Container>
-        <SectionHeading label="SKILLS & INTERESTS" title="Tools of the trade." />
+        <SectionHeading label={copy.skills.label} title={copy.skills.title} />
         <div className="space-y-16">
           {skillGroups.map((g) => (
             <Reveal key={g.title}>

@@ -1,28 +1,25 @@
+import { getSite } from "@/lib/api";
 import { Reveal } from "./Motion";
 import { Container } from "./ui";
 
-export function Philosophy() {
+export async function Philosophy() {
+  const { copy } = await getSite();
+  const c = copy.philosophy;
   return (
     <section className="border-t border-border py-28 md:py-44">
       <Container>
         <Reveal>
-          <p className="label mb-8">PHILOSOPHY</p>
+          <p className="label mb-8">{c.label}</p>
           <p className="font-display text-[clamp(2.25rem,7vw,6.5rem)] font-extrabold leading-[1] tracking-tight">
-            Build the system. Understand the problem. Make it simple. <span className="text-primary">Make it useful.</span>
+            {c.headline} <span className="text-primary">{c.headlineAccent}</span>
           </p>
         </Reveal>
         <div className="mt-14 grid gap-10 md:grid-cols-12">
           <Reveal className="md:col-span-5 md:col-start-1">
-            <p className="text-lg leading-relaxed text-muted-foreground">
-              Good software starts with understanding the problem before writing a line of code. I try to combine
-              practical engineering with thoughtful design, so what gets built is both solid underneath and clear on
-              the surface.
-            </p>
+            <p className="text-lg leading-relaxed text-muted-foreground">{c.body}</p>
           </Reveal>
           <Reveal delay={0.1} className="md:col-span-5 md:col-start-8">
-            <p className="font-display text-2xl font-semibold leading-snug md:text-3xl">
-              Sometimes the best ideas come from stepping away from the screen.
-            </p>
+            <p className="font-display text-2xl font-semibold leading-snug md:text-3xl">{c.aside}</p>
           </Reveal>
         </div>
       </Container>

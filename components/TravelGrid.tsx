@@ -2,29 +2,34 @@
 
 import { motion } from "motion/react";
 import { useMemo, useState, type ReactNode } from "react";
-import { travelFilters } from "@/data/travel";
 import type { TravelStory } from "@/types/travel";
-
-type Filter = (typeof travelFilters)[number];
 
 /**
  * Client-side filter. Cards are server-rendered and passed in as `cards`
  * (index-aligned with `stories`) so images stay optimised.
  */
-export function TravelGrid({ stories, cards }: { stories: TravelStory[]; cards: ReactNode[] }) {
-  const [active, setActive] = useState<Filter>("All Stories");
+export function TravelGrid({
+  stories,
+  cards,
+  filters,
+}: {
+  stories: TravelStory[];
+  cards: ReactNode[];
+  filters: string[];
+}) {
+  const [active, setActive] = useState("All Stories");
   const visible = useMemo(
     () =>
       stories
         .map((s, i) => ({ s, card: cards[i] }))
-        .filter(({ s }) => active === "All Stories" || s.categories.includes(active as never)),
+        .filter(({ s }) => active === "All Stories" || (s.categories as string[]).includes(active)),
     [stories, cards, active],
   );
 
   return (
     <div>
       <div role="group" aria-label="Filter travel stories" className="mb-12 flex flex-wrap gap-2">
-        {travelFilters.map((f) => (
+        {filters.map((f) => (
           <button
             key={f}
             type="button"

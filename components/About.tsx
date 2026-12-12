@@ -1,32 +1,28 @@
 import Link from "next/link";
-import { education } from "@/data/experience";
-import { site } from "@/data/site";
+import { getSite } from "@/lib/api";
 import { ImageSlot } from "./ImageSlot";
 import { Reveal, ZoomFrame } from "./Motion";
 import { Container } from "./ui";
 
 /** Short intro used on the home page. */
-export function AboutIntro() {
+export async function AboutIntro() {
+  const { site, copy } = await getSite();
+  const c = copy.aboutIntro;
   return (
     <section id="about" className="py-24 md:py-40">
       <Container className="grid items-center gap-12 md:grid-cols-12 md:gap-8">
         <Reveal className="md:col-span-7">
-          <p className="label mb-6">A LITTLE ABOUT ME</p>
+          <p className="label mb-6">{c.label}</p>
           <h2 className="font-display text-[clamp(2.25rem,6vw,5.5rem)] font-extrabold leading-[1] tracking-tight">
-            Curious by nature. Creative by practice. <span className="text-primary">Technical by choice.</span>
+            {c.headline} <span className="text-primary">{c.headlineAccent}</span>
           </h2>
           <div className="mt-8 max-w-xl space-y-4 text-lg leading-relaxed text-muted-foreground">
-            <p>
-              I&apos;m an IT student and multi-disciplinary creator from Biratnagar, Nepal. My interests span
-              software development, interface design, video editing, graphic design, and travel.
-            </p>
-            <p>
-              I enjoy solving practical problems, learning new technologies, visiting new places, and turning
-              ideas into tangible projects.
-            </p>
+            {c.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
           </div>
           <Link href="/about" className="link-arrow mt-8 inline-block">
-            MORE ABOUT ME ↗
+            {c.linkLabel}
           </Link>
         </Reveal>
         <div className="md:col-span-4 md:col-start-9">
@@ -40,7 +36,9 @@ export function AboutIntro() {
 }
 
 /** Full two-column about used on /about. */
-export function AboutFull() {
+export async function AboutFull() {
+  const { site, education, copy } = await getSite();
+  const c = copy.aboutFull;
   return (
     <section className="pb-24 md:pb-32">
       <Container className="grid gap-12 md:grid-cols-12 md:gap-10">
@@ -50,23 +48,18 @@ export function AboutFull() {
           </ZoomFrame>
         </div>
         <Reveal className="md:col-span-6 md:col-start-7">
-          <p className="font-display text-3xl font-extrabold leading-tight tracking-tight md:text-4xl">
-            I&apos;m Sarthak Neupane, an IT student and multidisciplinary creator based in Biratnagar, Nepal.
-          </p>
+          <p className="font-display text-3xl font-extrabold leading-tight tracking-tight md:text-4xl">{c.lead}</p>
           <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">
-            <p>
-              My path began with video editing and graphic design — roughly two years of creative project work
-              associated with Himalaya Darshan College — and has moved steadily toward full-stack development and
-              building digital products.
-            </p>
-            <p>
-              That background shapes how I build: I care about how a product looks and feels as much as how it works.
-            </p>
+            {c.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
           </div>
           <p className="label mt-10 !text-foreground">{education}</p>
-          <a href={site.cvPath} download className="link-arrow mt-8 inline-block text-primary">
-            DOWNLOAD CV ↗
-          </a>
+          {site.cvPath && (
+            <a href={site.cvPath} download className="link-arrow mt-8 inline-block text-primary">
+              {c.cvLabel}
+            </a>
+          )}
         </Reveal>
       </Container>
     </section>

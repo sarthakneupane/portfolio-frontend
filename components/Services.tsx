@@ -1,13 +1,14 @@
 import Link from "next/link";
-import { services } from "@/data/skills";
+import { getSite } from "@/lib/api";
 import { Reveal } from "./Motion";
 import { Container, SectionHeading } from "./ui";
 
-export function Services() {
+export async function Services() {
+  const { services, copy } = await getSite();
   return (
     <section className="border-t border-border py-24 md:py-32">
       <Container>
-        <SectionHeading label="WHAT I DO" title="Three ways I work." />
+        <SectionHeading label={copy.services.label} title={copy.services.title} />
         <div className="grid gap-px border border-border bg-border md:grid-cols-3">
           {services.map((s, i) => (
             <Reveal key={s.index} delay={i * 0.1} className="flex flex-col bg-background p-8 md:p-10">

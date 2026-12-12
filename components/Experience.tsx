@@ -1,12 +1,13 @@
-import { timeline } from "@/data/experience";
+import { getSite } from "@/lib/api";
 import { Reveal } from "./Motion";
 import { Container, SectionHeading } from "./ui";
 
-export function Experience() {
+export async function Experience() {
+  const { timeline, copy } = await getSite();
   return (
     <section className="border-t border-border py-24 md:py-32">
       <Container>
-        <SectionHeading label="EXPERIENCE" title="The path so far." />
+        <SectionHeading label={copy.experience.label} title={copy.experience.title} />
         <ol className="border-t border-border">
           {timeline.map((t, i) => (
             <Reveal as="li" key={t.title} className="grid gap-3 border-b border-border py-8 md:grid-cols-12 md:gap-8">

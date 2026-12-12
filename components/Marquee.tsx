@@ -1,6 +1,7 @@
-import { marqueeItems } from "@/data/site";
+import { getSite } from "@/lib/api";
 
-export function Marquee() {
+export async function Marquee() {
+  const { marqueeItems } = await getSite();
   const row = (hidden: boolean) => (
     <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {marqueeItems.map((item) => (

@@ -1,19 +1,18 @@
-import { collabAreas, site } from "@/data/site";
+import { getSite } from "@/lib/api";
 import { Reveal } from "./Motion";
 import { SocialLinks } from "./SocialLinks";
 import { Container } from "./ui";
 
-export function Contact() {
+export async function Contact() {
+  const { site, collabAreas, copy } = await getSite();
   return (
     <section id="contact" className="bg-primary text-primary-foreground">
       <Container className="py-24 md:py-36">
         <Reveal>
           <h2 className="font-display text-[clamp(2.5rem,9vw,8.5rem)] font-extrabold leading-[0.95] tracking-tight">
-            Have something worth building? Let&apos;s talk.
+            {copy.contact.heading}
           </h2>
-          <p className="mt-8 max-w-xl text-lg">
-            Tell me what you&apos;re working on, what problem you&apos;re solving, or where your next idea might lead.
-          </p>
+          <p className="mt-8 max-w-xl text-lg">{copy.contact.body}</p>
         </Reveal>
         <ul className="mt-12 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
           {collabAreas.map((a) => (

@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { getTravelStories } from "@/lib/api";
-import { travelPhotos } from "@/data/travel";
+import { getSite, getTravelStories } from "@/lib/api";
 import { ImageSlot } from "./ImageSlot";
 import { Reveal, ZoomFrame } from "./Motion";
 import { TravelCard } from "./TravelCard";
@@ -8,7 +7,8 @@ import { TravelGrid } from "./TravelGrid";
 import { Container, DraftTag } from "./ui";
 
 export async function TravelFeatured() {
-  const story = (await getTravelStories()).find((s) => s.featured);
+  const [stories, { copy }] = await Promise.all([getTravelStories(), getSite()]);
+  const story = stories.find((s) => s.featured);
   if (!story) return null;
   return (
     <section className="relative overflow-hidden border-y border-border">
@@ -17,9 +17,9 @@ export async function TravelFeatured() {
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
         <Container className="relative flex min-h-[80vh] flex-col justify-end pb-14 md:pb-20">
           <Reveal>
-            <p className="label mb-4 !text-foreground">FEATURED STORY {story.draft && <DraftTag className="ml-3" />}</p>
+            <p className="label mb-4 !text-foreground">{copy.travelTeaser.featuredLabel} {story.draft && <DraftTag className="ml-3" />}</p>
             <h2 className="font-display text-[clamp(3rem,11vw,10rem)] font-extrabold leading-[0.9] tracking-tight">
-              LANGTANG VALLEY
+              {story.title.toUpperCase()}
             </h2>
             <p className="mt-4 text-xl text-foreground/90">{story.subtitle}</p>
             <Link href={`/travel/${story.slug}`} className="link-arrow mt-8 inline-block text-primary">
@@ -32,17 +32,17 @@ export async function TravelFeatured() {
   );
 }
 
-export function TravelIntro() {
+export async function TravelIntro() {
+  const { copy } = await getSite();
+  const c = copy.travelTeaser;
   return (
     <Container className="pb-12 pt-24 md:pb-16 md:pt-32">
       <Reveal>
-        <p className="label mb-5">FIELD NOTES · TRAVEL JOURNAL</p>
+        <p className="label mb-5">{c.label}</p>
         <h2 className="font-display text-[clamp(2.5rem,8vw,7rem)] font-extrabold leading-[0.95] tracking-tight">
-          Out there, somewhere.
+          {c.title}
         </h2>
-        <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-          New roads, unfamiliar places, mountain trails, long journeys, and the stories worth bringing home.
-        </p>
+        <p className="mt-6 max-w-xl text-lg text-muted-foreground">{c.body}</p>
       </Reveal>
     </Container>
   );
@@ -50,7 +50,8 @@ export function TravelIntro() {
 
 /** Home-page teaser: intro, featured story and three cards. */
 export async function TravelTeaser() {
-  const stories = (await getTravelStories()).slice(0, 3);
+  const [allStories, { copy }] = await Promise.all([getTravelStories(), getSite()]);
+  const stories = allStories.slice(0, 3);
   return (
     <div id="travel">
       <TravelIntro />
@@ -62,7 +63,7 @@ export async function TravelTeaser() {
           ))}
         </div>
         <Link href="/travel" className="link-arrow mt-14 inline-block">
-          ALL TRAVEL STORIES ↗
+          {copy.travelTeaser.allLink}
         </Link>
       </Container>
     </div>
@@ -71,26 +72,26 @@ export async function TravelTeaser() {
 
 /** Full /travel listing with working filters. */
 export async function TravelListing() {
-  const stories = await getTravelStories();
+  const [stories, { travelFilters }] = await Promise.all([getTravelStories(), getSite()]);
   return (
     <Container className="py-16 md:py-24">
-      <TravelGrid stories={stories} cards={stories.map((s) => <TravelCard key={s.slug} story={s} />)} />
+      <TravelGrid stories={stories} filters={travelFilters} cards={stories.map((s) => <TravelCard key={s.slug} story={s} />)} />
     </Container>
   );
 }
 
-export function TravelGallery() {
+export async function TravelGallery() {
+  const { travelPhotos, copy } = await getSite();
+  const c = copy.travelGallery;
   return (
     <section className="border-t border-border py-24 md:py-32">
       <Container>
         <Reveal className="mb-12">
-          <p className="label mb-5">TRAVEL PHOTOGRAPHY</p>
+          <p className="label mb-5">{c.label}</p>
           <h2 className="font-display text-[clamp(2rem,6vw,5rem)] font-extrabold leading-none tracking-tight">
-            Frames from the road.
+            {c.title}
           </h2>
-          <p className="mt-4 text-sm text-muted-foreground">
-            Placeholders until original photographs are added to public/images/travel/gallery/.
-          </p>
+          {c.note && <p className="mt-4 text-sm text-muted-foreground">{c.note}</p>}
         </Reveal>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
           {travelPhotos.map((p) => (

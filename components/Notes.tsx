@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { getNotes } from "@/lib/api";
+import { getNotes, getSite } from "@/lib/api";
 import { Reveal } from "./Motion";
 import { Container, DraftTag, SectionHeading } from "./ui";
 
 export async function NotesList({ withHeading = true }: { withHeading?: boolean }) {
-  const notes = await getNotes();
+  const [notes, { copy }] = await Promise.all([getNotes(), getSite()]);
   return (
     <section id="notes" className="border-t border-border py-24 md:py-32">
       <Container>
-        {withHeading && <SectionHeading label="WRITING" title="Notes from the process." />}
+        {withHeading && <SectionHeading label={copy.notes.label} title={copy.notes.title} />}
         <ul className="border-t border-border">
           {notes.map((n) => (
             <Reveal as="li" key={n.slug} className="border-b border-border">
@@ -26,9 +26,7 @@ export async function NotesList({ withHeading = true }: { withHeading?: boolean 
             </Reveal>
           ))}
         </ul>
-        <p className="mt-6 text-sm text-muted-foreground">
-          These are editable draft topics, not published articles. Add real writing in data/notes.ts.
-        </p>
+        {copy.notes.footnote && <p className="mt-6 text-sm text-muted-foreground">{copy.notes.footnote}</p>}
       </Container>
     </section>
   );
