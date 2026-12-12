@@ -4,7 +4,9 @@ import { ArticleLayout } from "@/components/ArticleLayout";
 import { getTravelStories, getTravelStory } from "@/lib/api";
 
 export async function generateStaticParams() {
-  return (await getTravelStories()).map((s) => ({ slug: s.slug }));
+  const params = (await getTravelStories()).map((s) => ({ slug: s.slug }));
+  // Cache Components rejects an empty list; the page turns the placeholder into a 404.
+  return params.length > 0 ? params : [{ slug: "_" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/travel/[slug]">): Promise<Metadata> {

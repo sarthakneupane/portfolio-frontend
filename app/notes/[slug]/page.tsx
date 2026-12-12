@@ -4,7 +4,9 @@ import { ArticleLayout } from "@/components/ArticleLayout";
 import { getNote, getNotes } from "@/lib/api";
 
 export async function generateStaticParams() {
-  return (await getNotes()).map((n) => ({ slug: n.slug }));
+  const params = (await getNotes()).map((n) => ({ slug: n.slug }));
+  // Cache Components rejects an empty list; the page turns the placeholder into a 404.
+  return params.length > 0 ? params : [{ slug: "_" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/notes/[slug]">): Promise<Metadata> {
