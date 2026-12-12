@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/data/site";
+import { getSite } from "@/lib/api";
 import type { ArticleBase, ArticleBlock } from "@/types/article";
 import { ImageSlot } from "./ImageSlot";
 import { Reveal, ZoomFrame } from "./Motion";
@@ -75,7 +75,8 @@ function formatDate(iso?: string) {
   return iso ? new Date(iso).toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" }) : null;
 }
 
-export function ArticleLayout({ article, basePath, backLabel, kicker, siblings }: Props) {
+export async function ArticleLayout({ article, basePath, backLabel, kicker, siblings }: Props) {
+  const { site } = await getSite();
   const headings = article.blocks.filter((b): b is Extract<ArticleBlock, { type: "heading" }> => b.type === "heading");
   const idx = siblings.findIndex((s) => s.slug === article.slug);
   const prev = idx > 0 ? siblings[idx - 1] : undefined;

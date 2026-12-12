@@ -1,19 +1,25 @@
 import type { Metadata } from "next";
 import { TravelFeatured, TravelGallery, TravelListing } from "@/components/TravelJournal";
 import { PageHeader } from "@/components/ui";
+import { getSite } from "@/lib/api";
 
-export const metadata: Metadata = {
-  title: "Travel Journal",
-  description: "Field notes and travel stories — treks, road trips and destinations in Nepal and beyond.",
-  alternates: { canonical: "/travel" },
-  openGraph: { url: "/travel", title: "Travel Journal — Sarthak Neupane" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { site, copy } = await getSite();
+  const page = copy.travelPage;
+  return {
+    title: page.metaTitle,
+    description: page.metaDescription,
+    alternates: { canonical: "/travel" },
+    openGraph: { url: "/travel", title: `${page.metaTitle} — ${site.name}` },
+  };
+}
 
-export default function TravelPage() {
+export default async function TravelPage() {
+  const { copy } = await getSite();
   return (
     <>
-      <PageHeader label="FIELD NOTES · TRAVEL JOURNAL" title="Out there, somewhere.">
-        New roads, unfamiliar places, mountain trails, long journeys, and the stories worth bringing home.
+      <PageHeader label={copy.travelPage.label} title={copy.travelPage.title}>
+        {copy.travelPage.body}
       </PageHeader>
       <TravelFeatured />
       <TravelListing />

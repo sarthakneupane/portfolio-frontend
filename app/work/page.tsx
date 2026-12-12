@@ -3,19 +3,24 @@ import { Contact } from "@/components/Contact";
 import { CreativeWork } from "@/components/CreativeWork";
 import { Projects } from "@/components/Projects";
 import { PageHeader } from "@/components/ui";
+import { getSite } from "@/lib/api";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description:
-    "Selected development projects and creative work by Sarthak Neupane: SathiPro, EZ-Bus, a PUBG Mobile championship site and creative media.",
-  alternates: { canonical: "/work" },
-  openGraph: { url: "/work", title: "Work — Sarthak Neupane" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { site, copy } = await getSite();
+  const page = copy.workPage;
+  return {
+    title: page.metaTitle,
+    description: page.metaDescription,
+    alternates: { canonical: "/work" },
+    openGraph: { url: "/work", title: `${page.metaTitle} — ${site.name}` },
+  };
+}
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const { copy } = await getSite();
   return (
     <>
-      <PageHeader label="WORK" title="Built & made." />
+      <PageHeader label={copy.workPage.label} title={copy.workPage.title} />
       <Projects />
       <CreativeWork />
       <Contact />

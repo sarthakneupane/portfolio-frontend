@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import { Contact } from "@/components/Contact";
+import { getSite } from "@/lib/api";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Get in touch with Sarthak Neupane for freelance development, design, video editing and creative collaborations.",
-  alternates: { canonical: "/contact" },
-  openGraph: { url: "/contact", title: "Contact — Sarthak Neupane" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { site, copy } = await getSite();
+  const page = copy.contactPage;
+  return {
+    title: page.metaTitle,
+    description: page.metaDescription,
+    alternates: { canonical: "/contact" },
+    openGraph: { url: "/contact", title: `${page.metaTitle} — ${site.name}` },
+  };
+}
 
 export default function ContactPage() {
   return (

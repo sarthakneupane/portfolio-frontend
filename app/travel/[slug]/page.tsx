@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleLayout } from "@/components/ArticleLayout";
-import { travelStories } from "@/data/travel";
 import { getTravelStories, getTravelStory } from "@/lib/api";
 
-export function generateStaticParams() {
-  return travelStories.map((s) => ({ slug: s.slug }));
+export async function generateStaticParams() {
+  return (await getTravelStories()).map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/travel/[slug]">): Promise<Metadata> {

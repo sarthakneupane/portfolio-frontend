@@ -4,19 +4,24 @@ import { Experience } from "@/components/Experience";
 import { Philosophy } from "@/components/Philosophy";
 import { TechStack } from "@/components/TechStack";
 import { PageHeader } from "@/components/ui";
+import { getSite } from "@/lib/api";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "About Sarthak Neupane — IT student, full-stack developer, designer and visual editor from Biratnagar, Nepal.",
-  alternates: { canonical: "/about" },
-  openGraph: { url: "/about", title: "About — Sarthak Neupane" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { site, copy } = await getSite();
+  const page = copy.aboutPage;
+  return {
+    title: page.metaTitle,
+    description: page.metaDescription,
+    alternates: { canonical: "/about" },
+    openGraph: { url: "/about", title: `${page.metaTitle} — ${site.name}` },
+  };
+}
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { copy } = await getSite();
   return (
     <>
-      <PageHeader label="ABOUT" title="The person behind the work." />
+      <PageHeader label={copy.aboutPage.label} title={copy.aboutPage.title} />
       <AboutFull />
       <Experience />
       <TechStack />

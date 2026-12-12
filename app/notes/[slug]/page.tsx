@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleLayout } from "@/components/ArticleLayout";
-import { notes } from "@/data/notes";
 import { getNote, getNotes } from "@/lib/api";
 
-export function generateStaticParams() {
-  return notes.map((n) => ({ slug: n.slug }));
+export async function generateStaticParams() {
+  return (await getNotes()).map((n) => ({ slug: n.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/notes/[slug]">): Promise<Metadata> {

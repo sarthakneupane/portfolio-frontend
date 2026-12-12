@@ -1,9 +1,8 @@
 import type { MetadataRoute } from "next";
-import { notes } from "@/data/notes";
-import { site } from "@/data/site";
-import { travelStories } from "@/data/travel";
+import { getNotes, getSite, getTravelStories } from "@/lib/api";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [{ site }, travelStories, notes] = await Promise.all([getSite(), getTravelStories(), getNotes()]);
   const pages = ["", "/about", "/work", "/travel", "/notes", "/contact"].map((p) => ({
     url: `${site.url}${p}`,
   }));

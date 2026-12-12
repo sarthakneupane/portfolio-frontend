@@ -1,10 +1,12 @@
 import { ImageResponse } from "next/og";
+import { getSite } from "@/lib/api";
 
 export const alt = "Sarthak Neupane — Developer, Designer, Creator, Traveler";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OgImage() {
+export default async function OgImage() {
+  const { site, copy } = await getSite();
   return new ImageResponse(
     (
       <div
@@ -20,9 +22,9 @@ export default function OgImage() {
         }}
       >
         <div style={{ fontSize: 24, letterSpacing: 6, color: "#f4584a" }}>
-          DEVELOPER · DESIGNER · CREATOR · TRAVELER
+          {copy.hero.eyebrow.toUpperCase()}
         </div>
-        <div style={{ fontSize: 150, fontWeight: 800, lineHeight: 0.9, marginTop: 24 }}>SARTHAK NEUPANE</div>
+        <div style={{ fontSize: 150, fontWeight: 800, lineHeight: 0.9, marginTop: 24 }}>{site.name.toUpperCase()}</div>
       </div>
     ),
     size,

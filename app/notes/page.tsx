@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
 import { NotesList } from "@/components/Notes";
 import { PageHeader } from "@/components/ui";
+import { getSite } from "@/lib/api";
 
-export const metadata: Metadata = {
-  title: "Notes",
-  description: "Notes from the process — writing on building software, design and travel.",
-  alternates: { canonical: "/notes" },
-  openGraph: { url: "/notes", title: "Notes — Sarthak Neupane" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { site, copy } = await getSite();
+  const page = copy.notesPage;
+  return {
+    title: page.metaTitle,
+    description: page.metaDescription,
+    alternates: { canonical: "/notes" },
+    openGraph: { url: "/notes", title: `${page.metaTitle} — ${site.name}` },
+  };
+}
 
-export default function NotesPage() {
+export default async function NotesPage() {
+  const { copy } = await getSite();
   return (
     <>
-      <PageHeader label="WRITING" title="Notes from the process." />
+      <PageHeader label={copy.notesPage.label} title={copy.notesPage.title} />
       <NotesList withHeading={false} />
     </>
   );
