@@ -10,6 +10,8 @@ interface Props {
   className?: string;
 }
 
+const isRemote = (src: string) => /^https?:\/\//i.test(src);
+
 function exists(src: string) {
   try {
     return fs.existsSync(path.join(process.cwd(), "public", src));
@@ -19,14 +21,15 @@ function exists(src: string) {
 }
 
 /**
- * Fills its (relatively positioned) parent. If the file isn't in /public yet,
- * renders an honest, labelled placeholder instead of a broken image.
+ * Fills its (relatively positioned) parent. Absolute http(s) URLs (from the API) and files that exist in
+ * /public render as images; anything else renders an honest, labelled placeholder instead of a broken image.
  */
 export function ImageSlot({ image, sizes = "100vw", priority, className = "" }: Props) {
-  if (exists(image.src)) {
+  const { src } = image;
+  if (src && (isRemote(src) || exists(src))) {
     return (
       <Image
-        src={image.src}
+        src={src}
         alt={image.alt}
         fill
         sizes={sizes}

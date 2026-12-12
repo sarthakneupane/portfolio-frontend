@@ -1,35 +1,94 @@
+import { cacheLife, cacheTag } from "next/cache";
 import { notes } from "@/data/notes";
 import { projects } from "@/data/projects";
+import { siteFallback } from "@/data/siteFallback";
 import { travelStories } from "@/data/travel";
+import { mergeSite } from "@/lib/merge";
 import type { Note } from "@/types/note";
 import type { Project } from "@/types/project";
+import type { SiteData } from "@/types/site";
 import type { TravelStory } from "@/types/travel";
 
 /**
- * Future Laravel 13 REST API base URL, e.g. https://api.example.com/api
- * When unset (the default), NO network requests are made and local data is used.
+ * Laravel API base URL including the version prefix, e.g. http://localhost:8000/api/v1.
+ * When unset (the default), NO network requests are made and the local data files are used.
  */
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "");
 
-async function fromApi<T>(path: string, fallback: T): Promise<T> {
-  if (!API_BASE_URL) return fallback;
+type ApiResult = { ok: true; data: unknown } | { ok: false; status: number };
+
+async function request(path: string): Promise<ApiResult> {
+  if (!API_BASE_URL) return { ok: false, status: 0 };
   try {
     const res = await fetch(`${API_BASE_URL}${path}`, { headers: { Accept: "application/json" } });
-    if (!res.ok) return fallback;
+    if (!res.ok) {
+      if (res.status !== 404) console.error(`[api] GET ${path} → ${res.status}`);
+      return { ok: false, status: res.status };
+    }
     const json = await res.json();
-    return (json.data ?? json) as T;
-  } catch {
-    return fallback;
+    return { ok: true, data: json.data ?? json };
+  } catch (error) {
+    console.error(`[api] GET ${path} failed`, error);
+    return { ok: false, status: 0 };
   }
 }
 
-export const getProjects = () => fromApi<Project[]>("/projects", projects);
-export const getTravelStories = () => fromApi<TravelStory[]>("/travel", travelStories);
-export const getNotes = () => fromApi<Note[]>("/notes", notes);
+/** Site-wide content: info, navigation, skills, services, timeline, gallery data and page copy. */
+export async function getSite(): Promise<SiteData> {
+  "use cache";
+  cacheTag("site");
+  cacheLife({ revalidate: 300, expire: 3600 });
 
-export async function getTravelStory(slug: string) {
-  return (await getTravelStories()).find((s) => s.slug === slug);
+  const res = await request("/site");
+  return res.ok ? mergeSite(siteFallback, res.data) : siteFallback;
 }
-export async function getNote(slug: string) {
-  return (await getNotes()).find((n) => n.slug === slug);
+
+export async function getProjects(): Promise<Project[]> {
+  "use cache";
+  cacheTag("projects");
+  cacheLife({ revalidate: 300, expire: 3600 });
+
+  const res = await request("/projects");
+  return res.ok && Array.isArray(res.data) ? (res.data as Project[]) : projects;
+}
+
+export async function getTravelStories(): Promise<TravelStory[]> {
+  "use cache";
+  cacheTag("articles");
+  cacheLife({ revalidate: 300, expire: 3600 });
+
+  const res = await request("/travel");
+  return res.ok && Array.isArray(res.data) ? (res.data as TravelStory[]) : travelStories;
+}
+
+export async function getNotes(): Promise<Note[]> {
+  "use cache";
+  cacheTag("articles");
+  cacheLife({ revalidate: 300, expire: 3600 });
+
+  const res = await request("/notes");
+  return res.ok && Array.isArray(res.data) ? (res.data as Note[]) : notes;
+}
+
+/** A 404 from the API means hidden or unknown: never fall back to local data for it. */
+export async function getTravelStory(slug: string): Promise<TravelStory | undefined> {
+  "use cache";
+  cacheTag("articles");
+  cacheLife({ revalidate: 300, expire: 3600 });
+
+  const res = await request(`/travel/${encodeURIComponent(slug)}`);
+  if (res.ok) return res.data as TravelStory;
+  if (res.status === 404) return undefined;
+  return travelStories.find((s) => s.slug === slug);
+}
+
+export async function getNote(slug: string): Promise<Note | undefined> {
+  "use cache";
+  cacheTag("articles");
+  cacheLife({ revalidate: 300, expire: 3600 });
+
+  const res = await request(`/notes/${encodeURIComponent(slug)}`);
+  if (res.ok) return res.data as Note;
+  if (res.status === 404) return undefined;
+  return notes.find((n) => n.slug === slug);
 }
