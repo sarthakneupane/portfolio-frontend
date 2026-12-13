@@ -1,7 +1,7 @@
 import { cardImage } from "@/lib/gallery";
 import type { ImageRef } from "@/types/common";
 import { GalleryTrigger } from "./GalleryTrigger";
-import { ImageSlot } from "./ImageSlot";
+import { ImageSlot, isRenderable } from "./ImageSlot";
 import { Reveal, ZoomFrame } from "./Motion";
 import { Container } from "./ui";
 
@@ -15,6 +15,7 @@ interface Props {
 export function StoryGallery({ images, heading, title }: Props) {
   const album = images.filter((image) => !!image.src);
   if (album.length === 0) return null;
+  const viewable = album.filter((image) => isRenderable(image.src));
 
   return (
     <section aria-labelledby="story-gallery-title" className="border-t border-border py-16 md:py-24">
@@ -28,7 +29,11 @@ export function StoryGallery({ images, heading, title }: Props) {
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
           {album.map((image, i) => (
             <li key={`${image.src}-${i}`}>
-              <GalleryTrigger images={album} startIndex={i} label={`Open photo ${i + 1} of ${album.length} from ${title}`}>
+              <GalleryTrigger images={isRenderable(image.src) ? viewable : []}
+                startIndex={viewable.indexOf(image)}
+                label={`Open photo ${i + 1} of ${album.length} from ${title}`}
+                dialogLabel={`${title} gallery`}
+              >
                 <ZoomFrame cursor className="aspect-[4/3]">
                   <ImageSlot image={cardImage(image)} sizes="(min-width: 768px) 33vw, 50vw" />
                 </ZoomFrame>

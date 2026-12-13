@@ -1,8 +1,8 @@
 import type { ImageRef } from "@/types/common";
 
 /** The cover first, then the gallery; images with no file are left out. */
-export function albumOf(cover: ImageRef, gallery: ImageRef[] = []): ImageRef[] {
-  return [cover, ...gallery].filter((image) => !!image.src);
+export function albumOf(cover: ImageRef, gallery?: ImageRef[] | null): ImageRef[] {
+  return [cover, ...(gallery ?? [])].filter((image) => !!image.src);
 }
 
 /** The image to show in a card or grid: the medium size when the API provides it. */

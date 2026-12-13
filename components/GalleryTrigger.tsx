@@ -8,13 +8,15 @@ interface Props {
   images: ImageRef[];
   startIndex?: number;
   label: string;
+  /** Accessible name of the opened dialog; defaults to `label`. */
+  dialogLabel?: string;
   badge?: string;
   className?: string;
   children: ReactNode;
 }
 
 /** Makes its (server-rendered) children open a lightbox of `images` when clicked or activated with Enter/Space. */
-export function GalleryTrigger({ images, startIndex = 0, label, badge, className = "", children }: Props) {
+export function GalleryTrigger({ images, startIndex = 0, label, dialogLabel, badge, className = "", children }: Props) {
   const [open, setOpen] = useState(false);
 
   if (images.length === 0) {
@@ -48,7 +50,7 @@ export function GalleryTrigger({ images, startIndex = 0, label, badge, className
           </span>
         )}
       </div>
-      {open && <Lightbox images={images} startIndex={startIndex} label={label} onClose={() => setOpen(false)} />}
+      {open && <Lightbox images={images} startIndex={startIndex} label={dialogLabel ?? label} onClose={() => setOpen(false)} />}
     </>
   );
 }

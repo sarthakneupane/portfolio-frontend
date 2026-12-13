@@ -20,13 +20,18 @@ function exists(src: string) {
   }
 }
 
+/** Server-only: true when the image can actually be rendered (remote URL or a file present in /public). */
+export function isRenderable(src: string | null | undefined): src is string {
+  return !!src && (isRemote(src) || exists(src));
+}
+
 /**
  * Fills its (relatively positioned) parent. Absolute http(s) URLs (from the API) and files that exist in
  * /public render as images; anything else renders an honest, labelled placeholder instead of a broken image.
  */
 export function ImageSlot({ image, sizes = "100vw", priority, className = "" }: Props) {
   const { src } = image;
-  if (src && (isRemote(src) || exists(src))) {
+  if (isRenderable(src)) {
     return (
       <Image
         src={src}

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getSite, getTravelStories } from "@/lib/api";
 import { albumOf, cardImage } from "@/lib/gallery";
 import { GalleryTrigger } from "./GalleryTrigger";
-import { ImageSlot } from "./ImageSlot";
+import { ImageSlot, isRenderable } from "./ImageSlot";
 import { Reveal, ZoomFrame } from "./Motion";
 import { TravelCard } from "./TravelCard";
 import { TravelGrid } from "./TravelGrid";
@@ -97,12 +97,13 @@ export async function TravelGallery() {
         </Reveal>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
           {travelPhotos.map((p) => {
-            const album = albumOf(p.image, p.gallery);
+            const album = albumOf(p.image, p.gallery).filter((image) => isRenderable(image.src));
             return (
               <figure key={p.id} className={p.aspect === "landscape" ? "col-span-2 md:col-span-1" : ""}>
                 <GalleryTrigger
                   images={album}
                   label={`Open ${p.theme} gallery`}
+                  dialogLabel={`${p.theme} gallery`}
                   badge={album.length > 1 ? `${album.length} PHOTOS` : undefined}
                 >
                   <ZoomFrame cursor className={p.aspect === "landscape" ? "aspect-[4/3]" : "aspect-[3/4]"}>
