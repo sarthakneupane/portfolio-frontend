@@ -13,6 +13,7 @@ export interface TravelStory extends ArticleBase {
   /** A story can belong to several filter categories. */
   categories: TravelCategory[];
   featured?: boolean;
+  gallery?: ImageRef[];
 }
 
 export interface TravelPhoto {
@@ -20,4 +21,5 @@ export interface TravelPhoto {
   theme: string;
   image: ImageRef;
   aspect: "portrait" | "landscape";
+  gallery?: ImageRef[];
 }

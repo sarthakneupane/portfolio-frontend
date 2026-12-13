@@ -77,6 +77,7 @@ export const copyDefaults = {
     label: "FIELD NOTES · TRAVEL JOURNAL",
     title: "Out there, somewhere.",
     body: "New roads, unfamiliar places, mountain trails, long journeys, and the stories worth bringing home.",
+    galleryTitle: "Gallery",
     metaTitle: "Travel Journal",
     metaDescription: "Field notes and travel stories — treks, road trips and destinations in Nepal and beyond.",
   },
