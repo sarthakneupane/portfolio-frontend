@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { getSite, getTravelStories } from "@/lib/api";
+import { albumOf, cardImage } from "@/lib/gallery";
+import { GalleryTrigger } from "./GalleryTrigger";
 import { ImageSlot } from "./ImageSlot";
 import { Reveal, ZoomFrame } from "./Motion";
 import { TravelCard } from "./TravelCard";
@@ -94,14 +96,23 @@ export async function TravelGallery() {
           {c.note && <p className="mt-4 text-sm text-muted-foreground">{c.note}</p>}
         </Reveal>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
-          {travelPhotos.map((p) => (
-            <figure key={p.id} className={p.aspect === "landscape" ? "col-span-2 md:col-span-1" : ""}>
-              <ZoomFrame cursor className={p.aspect === "landscape" ? "aspect-[4/3]" : "aspect-[3/4]"}>
-                <ImageSlot image={p.image} sizes="(min-width: 768px) 33vw, 50vw" />
-              </ZoomFrame>
-              <figcaption className="label mt-3">{p.theme}</figcaption>
-            </figure>
-          ))}
+          {travelPhotos.map((p) => {
+            const album = albumOf(p.image, p.gallery);
+            return (
+              <figure key={p.id} className={p.aspect === "landscape" ? "col-span-2 md:col-span-1" : ""}>
+                <GalleryTrigger
+                  images={album}
+                  label={`Open ${p.theme} gallery`}
+                  badge={album.length > 1 ? `${album.length} PHOTOS` : undefined}
+                >
+                  <ZoomFrame cursor className={p.aspect === "landscape" ? "aspect-[4/3]" : "aspect-[3/4]"}>
+                    <ImageSlot image={cardImage(p.image)} sizes="(min-width: 768px) 33vw, 50vw" />
+                  </ZoomFrame>
+                </GalleryTrigger>
+                <figcaption className="label mt-3">{p.theme}</figcaption>
+              </figure>
+            );
+          })}
         </div>
       </Container>
     </section>

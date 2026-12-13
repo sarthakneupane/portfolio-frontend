@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { getSite } from "@/lib/api";
 import type { ArticleBase, ArticleBlock } from "@/types/article";
 import { ImageSlot } from "./ImageSlot";
@@ -11,6 +12,7 @@ interface Props {
   backLabel: string;
   kicker?: string;
   siblings: ArticleBase[];
+  afterContent?: ReactNode;
 }
 
 function Block({ block }: { block: ArticleBlock }) {
@@ -75,7 +77,7 @@ function formatDate(iso?: string) {
   return iso ? new Date(iso).toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" }) : null;
 }
 
-export async function ArticleLayout({ article, basePath, backLabel, kicker, siblings }: Props) {
+export async function ArticleLayout({ article, basePath, backLabel, kicker, siblings, afterContent }: Props) {
   const { site } = await getSite();
   const headings = article.blocks.filter((b): b is Extract<ArticleBlock, { type: "heading" }> => b.type === "heading");
   const idx = siblings.findIndex((s) => s.slug === article.slug);
@@ -156,6 +158,7 @@ export async function ArticleLayout({ article, basePath, backLabel, kicker, sibl
           </div>
         </Reveal>
       </Container>
+      {afterContent}
 
       <Container className="border-t border-border py-12">
         <nav aria-label="Previous and next" className="grid gap-6 md:grid-cols-2">
