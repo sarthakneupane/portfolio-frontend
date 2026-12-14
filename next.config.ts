@@ -16,8 +16,14 @@ function remoteImagePatterns() {
   });
 }
 
+// Accept plain API_BASE_URL (for hosts that reject the NEXT_PUBLIC_ prefix) and expose it to the code
+// and the browser bundle under the name the app reads.
+const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL ?? process.env.API_BASE_URL;
+if (apiBaseUrl) process.env.NEXT_PUBLIC_API_BASE_URL = apiBaseUrl;
+
 const nextConfig: NextConfig = {
   /* config options here */
+  env: apiBaseUrl ? { NEXT_PUBLIC_API_BASE_URL: apiBaseUrl } : {},
   experimental: {
     agentFeedback: true,
   },
