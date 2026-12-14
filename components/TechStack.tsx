@@ -5,7 +5,7 @@ import { Container, SectionHeading } from "./ui";
 export async function TechStack() {
   const { skillGroups, copy } = await getSite();
   return (
-    <section className="border-t border-border py-24 md:py-32">
+    <section className="border-t border-border py-16 md:py-20">
       <Container>
         <SectionHeading label={copy.skills.label} title={copy.skills.title} />
         <div className="space-y-16">

@@ -13,7 +13,10 @@ export interface SiteInfo {
   location: string;
   cvPath: string | null;
   portrait: ImageRef;
-  portrait2: ImageRef;
+  /** The three stacked images on the home page (Admin → Page content). */
+  homeImages: readonly ImageRef[];
+  /** Image on the About page (Admin → Page content). */
+  aboutImage: ImageRef;
   /** `url: null` renders as "coming soon" instead of a dead link. */
   socials: { label: string; url: string | null }[];
 }

@@ -8,7 +8,7 @@ const aspect = { tall: "aspect-[3/4]", wide: "aspect-[16/10]", square: "aspect-s
 export async function CreativeWork() {
   const { creativeItems, copy } = await getSite();
   return (
-    <section id="creative" className="border-t border-border py-24 md:py-32">
+    <section id="creative" className="border-t border-border py-16 md:py-20">
       <Container>
         <SectionHeading label={copy.creative.label} title={copy.creative.title} />
         <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">

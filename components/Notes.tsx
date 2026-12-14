@@ -6,7 +6,7 @@ import { Container, DraftTag, SectionHeading } from "./ui";
 export async function NotesList({ withHeading = true }: { withHeading?: boolean }) {
   const [notes, { copy }] = await Promise.all([getNotes(), getSite()]);
   return (
-    <section id="notes" className="border-t border-border py-24 md:py-32">
+    <section id="notes" className="border-t border-border py-16 md:py-20">
       <Container>
         {withHeading && <SectionHeading label={copy.notes.label} title={copy.notes.title} />}
         <ul className="border-t border-border">

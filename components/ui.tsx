@@ -15,7 +15,7 @@ export function SectionHeading({
   children?: ReactNode;
 }) {
   return (
-    <Reveal className="mb-12 md:mb-20">
+    <Reveal className="mb-10 md:mb-14">
       <p className="label mb-5">{label}</p>
       <h2 className="font-display text-[clamp(2.5rem,8vw,7rem)] font-extrabold leading-[0.95] tracking-tight">
         {title}

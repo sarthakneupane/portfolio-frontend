@@ -25,6 +25,29 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+  /* Never let a stray wide element widen the mobile layout viewport (empty space on the right). */
+  overflow-x: clip;
+  /* Orange page scrollbar (Firefox + standards). */
+  scrollbar-color: hsl(25, 95%, 55%) var(--background);
+}
+
+/* Orange page scrollbar (Chrome, Edge, Safari). */
+html::-webkit-scrollbar {
+  width: 12px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: hsl(25, 95%, 55%);
+  border-radius: 999px;
+  border: 3px solid var(--background);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: hsl(25, 100%, 62%);
 }
 
 body {

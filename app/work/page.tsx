@@ -21,7 +21,7 @@ export default async function WorkPage() {
   return (
     <>
       <PageHeader label={copy.workPage.label} title={copy.workPage.title} />
-      <Projects />
+      <Projects showHeading={false} />
       <CreativeWork />
       <Contact />
     </>

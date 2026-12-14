@@ -8,7 +8,7 @@ export async function Contact() {
   const { site, collabAreas, copy } = await getSite();
   return (
     <section id="contact" className="bg-primary text-primary-foreground">
-      <Container className="py-24 md:py-36">
+      <Container className="py-16 md:py-24">
         <Reveal>
           <h2 className="font-display text-[clamp(2.5rem,9vw,8.5rem)] font-extrabold leading-[0.95] tracking-tight">
             {copy.contact.heading}
@@ -29,7 +29,7 @@ export async function Contact() {
         <div className="mt-14 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <a
             href={`mailto:${site.email}`}
-            className="font-display text-2xl font-extrabold underline decoration-2 underline-offset-8 md:text-4xl"
+            className="font-display text-lg font-extrabold underline decoration-2 underline-offset-8 [overflow-wrap:anywhere] sm:text-2xl md:text-4xl"
           >
             {site.email}
           </a>

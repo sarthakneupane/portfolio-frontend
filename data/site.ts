@@ -21,10 +21,16 @@ export const site = {
     alt: "Portrait of Sarthak Neupane",
     label: "Replace: public/images/portrait.png (cut-out PNG)",
   },
-  portrait2: {
-    src: "/images/portrait2.jpg",
+  /** Defaults for the stacked home images; upload real ones in Admin → Page content. */
+  homeImages: [
+    { src: "/images/portrait2.jpg", alt: "Portrait of Sarthak Neupane", label: "Upload an image in the admin" },
+    { src: "/images/portrait.png", alt: "Portrait of Sarthak Neupane", label: "Upload an image in the admin" },
+    { src: "/images/portrait3.jpg", alt: "Portrait of Sarthak Neupane", label: "Upload an image in the admin" },
+  ],
+  aboutImage: {
+    src: "/images/portrait.png",
     alt: "Portrait of Sarthak Neupane",
-    label: "Replace: public/images/portrait.png (cut-out PNG)",
+    label: "Upload an image in the admin",
   },
   /** `url: null` renders as "coming soon" instead of a dead link. */
   socials: [

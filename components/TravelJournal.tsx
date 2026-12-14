@@ -14,13 +14,13 @@ export async function TravelFeatured() {
   if (!story) return null;
   return (
     <section className="relative overflow-hidden border-y border-border">
-      <div className="relative min-h-[80vh]" data-cursor="view">
+      <div className="relative" data-cursor="view">
         <ImageSlot image={story.cover} sizes="100vw" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
-        <Container className="relative flex min-h-[80vh] flex-col justify-end pb-14 md:pb-20">
+        <Container className="relative flex min-h-[50vh] flex-col justify-end pb-12 pt-16 md:pb-16 md:pt-20">
           <Reveal>
             <p className="label mb-4 !text-foreground">{copy.travelTeaser.featuredLabel} {story.draft && <DraftTag className="ml-3" />}</p>
-            <h2 className="font-display text-[clamp(3rem,11vw,10rem)] font-extrabold leading-[0.9] tracking-tight">
+            <h2 className="break-words font-display text-[clamp(1.75rem,7vw,7rem)] font-extrabold leading-[0.95] tracking-tight">
               {story.title.toUpperCase()}
             </h2>
             <p className="mt-4 text-xl text-foreground/90">{story.subtitle}</p>
@@ -38,10 +38,10 @@ export async function TravelIntro() {
   const { copy } = await getSite();
   const c = copy.travelTeaser;
   return (
-    <Container className="pb-12 pt-24 md:pb-16 md:pt-32">
+    <Container className="pb-8 pt-16 md:pb-10 md:pt-20">
       <Reveal>
         <p className="label mb-5">{c.label}</p>
-        <h2 className="font-display text-[clamp(2.5rem,8vw,7rem)] font-extrabold leading-[0.95] tracking-tight">
+        <h2 className="break-words font-display text-[clamp(2rem,8vw,7rem)] font-extrabold leading-[0.95] tracking-tight">
           {c.title}
         </h2>
         <p className="mt-6 max-w-xl text-lg text-muted-foreground">{c.body}</p>
@@ -58,7 +58,7 @@ export async function TravelTeaser() {
     <div id="travel">
       <TravelIntro />
       <TravelFeatured />
-      <Container className="py-20 md:py-28">
+      <Container className="py-12 md:py-16">
         <div className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
           {stories.map((s) => (
             <TravelCard key={s.slug} story={s} />
@@ -86,7 +86,7 @@ export async function TravelGallery() {
   const { travelPhotos, copy } = await getSite();
   const c = copy.travelGallery;
   return (
-    <section className="border-t border-border py-24 md:py-32">
+    <section className="border-t border-border py-16 md:py-20">
       <Container>
         <Reveal className="mb-12">
           <p className="label mb-5">{c.label}</p>

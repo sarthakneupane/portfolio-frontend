@@ -64,7 +64,7 @@ export async function getTravelStories(): Promise<TravelStory[]> {
   cacheLife({ revalidate: 300, expire: 3600 });
 
   const res = await request("/travel");
-  return res.ok && Array.isArray(res.data) ? (res.data as TravelStory[]) : travelStories;
+  return res.ok && Array.isArray(res.data) ? (res.data as TravelStory[]) : travelStories.filter((s) => !s.draft);
 }
 
 export async function getNotes(): Promise<Note[]> {
@@ -73,7 +73,7 @@ export async function getNotes(): Promise<Note[]> {
   cacheLife({ revalidate: 300, expire: 3600 });
 
   const res = await request("/notes");
-  return res.ok && Array.isArray(res.data) ? (res.data as Note[]) : notes;
+  return res.ok && Array.isArray(res.data) ? (res.data as Note[]) : notes.filter((n) => !n.draft);
 }
 
 /** A 404 from the API means hidden or unknown: never fall back to local data for it. */
@@ -85,7 +85,7 @@ export async function getTravelStory(slug: string): Promise<TravelStory | undefi
   const res = await request(`/travel/${encodeURIComponent(slug)}`);
   if (res.ok) return res.data as TravelStory;
   if (res.status === 404) return undefined;
-  return travelStories.find((s) => s.slug === slug);
+  return travelStories.find((s) => s.slug === slug && !s.draft);
 }
 
 export async function getNote(slug: string): Promise<Note | undefined> {
@@ -96,5 +96,5 @@ export async function getNote(slug: string): Promise<Note | undefined> {
   const res = await request(`/notes/${encodeURIComponent(slug)}`);
   if (res.ok) return res.data as Note;
   if (res.status === 404) return undefined;
-  return notes.find((n) => n.slug === slug);
+  return notes.find((n) => n.slug === slug && !n.draft);
 }

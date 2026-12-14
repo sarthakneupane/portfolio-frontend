@@ -9,8 +9,8 @@ export async function AboutIntro() {
   const { site, copy } = await getSite();
   const c = copy.aboutIntro;
   return (
-    <section id="about" className="py-24 md:py-40">
-      <Container className="grid items-center gap-12 md:grid-cols-12 md:gap-8">
+    <section id="about" className="pb-16 pt-4 md:pb-20 md:pt-8">
+      <Container className="grid gap-12 md:grid-cols-12 md:items-stretch md:gap-8">
         <Reveal className="md:col-span-7">
           <p className="label mb-6">{c.label}</p>
           <h2 className="font-display text-[clamp(2.25rem,6vw,5.5rem)] font-extrabold leading-[1] tracking-tight">
@@ -25,10 +25,13 @@ export async function AboutIntro() {
             {c.linkLabel}
           </Link>
         </Reveal>
-        <div className="md:col-span-4 md:col-start-9">
-          <ZoomFrame className="aspect-[4/5]">
-            <ImageSlot image={site.portrait2} sizes="(min-width: 768px) 30vw, 90vw" />
-          </ZoomFrame>
+        {/* Three images stacked vertically; the column stretches to the full height of the text. */}
+        <div className="flex flex-col gap-4 md:col-span-4 md:col-start-9">
+          {site.homeImages.map((image, i) => (
+            <ZoomFrame key={i} className="aspect-[16/9] md:aspect-auto md:min-h-0 md:flex-1">
+              <ImageSlot image={image} sizes="(min-width: 768px) 30vw, 90vw" />
+            </ZoomFrame>
+          ))}
         </div>
       </Container>
     </section>
@@ -40,11 +43,11 @@ export async function AboutFull() {
   const { site, education, copy } = await getSite();
   const c = copy.aboutFull;
   return (
-    <section className="pb-24 md:pb-32">
+    <section className="pb-16 md:pb-20">
       <Container className="grid gap-12 md:grid-cols-12 md:gap-10">
         <div className="md:col-span-5">
           <ZoomFrame className="aspect-[4/5]">
-            <ImageSlot image={site.portrait} sizes="(min-width: 768px) 40vw, 90vw" />
+            <ImageSlot image={site.aboutImage} sizes="(min-width: 768px) 40vw, 90vw" />
           </ZoomFrame>
         </div>
         <Reveal className="md:col-span-6 md:col-start-7">

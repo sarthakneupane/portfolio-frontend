@@ -1,15 +1,16 @@
+import Link from "next/link";
 import { getProjects, getSite } from "@/lib/api";
 import { ImageSlot } from "./ImageSlot";
 import { Reveal, ZoomFrame } from "./Motion";
 import { Container, SectionHeading } from "./ui";
 
-export async function Projects() {
+export async function Projects({ showHeading = true }: { showHeading?: boolean }) {
   const [projects, { copy }] = await Promise.all([getProjects(), getSite()]);
   return (
-    <section id="work" className="py-24 md:py-32">
+    <section id="work" className="py-16 md:py-20">
       <Container>
-        <SectionHeading label={copy.projects.label} title={copy.projects.title} />
-        <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
+        {showHeading && <SectionHeading label={copy.projects.label} title={copy.projects.title} />}
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-16 md:grid-cols-2">
           {projects.map((p, i) => (
             <Reveal as="article" key={p.slug} className={i % 2 === 1 ? "md:mt-24" : ""}>
               <ZoomFrame cursor className="aspect-[4/3]">
@@ -19,7 +20,7 @@ export async function Projects() {
                 <p className="label !text-primary">{p.category}</p>
                 <span className="font-display text-sm text-muted-foreground">{p.index}</span>
               </div>
-              <h3 className="mt-3 font-display text-3xl font-extrabold tracking-tight md:text-4xl">{p.title}</h3>
+              <h3 className="mt-3 break-words font-display text-2xl font-extrabold tracking-tight sm:text-3xl md:text-4xl">{p.title}</h3>
               <p className="mt-4 max-w-lg leading-relaxed text-muted-foreground">{p.description}</p>
               <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-foreground/80">
                 {p.highlights.map((h) => (
@@ -43,6 +44,11 @@ export async function Projects() {
             </Reveal>
           ))}
         </div>
+        {showHeading && (
+          <Link href="/work" className="link-arrow mt-16 inline-block">
+            VIEW ALL WORK →
+          </Link>
+        )}
       </Container>
     </section>
   );

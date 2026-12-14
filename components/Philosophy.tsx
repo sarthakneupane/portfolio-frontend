@@ -6,7 +6,7 @@ export async function Philosophy() {
   const { copy } = await getSite();
   const c = copy.philosophy;
   return (
-    <section className="border-t border-border py-28 md:py-44">
+    <section className="border-t border-border py-20 md:py-28">
       <Container>
         <Reveal>
           <p className="label mb-8">{c.label}</p>

@@ -5,7 +5,7 @@ import { Container, SectionHeading } from "./ui";
 export async function Experience() {
   const { timeline, copy } = await getSite();
   return (
-    <section className="border-t border-border py-24 md:py-32">
+    <section className="border-t border-border py-16 md:py-20">
       <Container>
         <SectionHeading label={copy.experience.label} title={copy.experience.title} />
         <ol className="border-t border-border">

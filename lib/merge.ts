@@ -61,7 +61,10 @@ export function mergeSite(fallback: SiteData, incoming: unknown): SiteData {
       location: text(s.location, base.location),
       cvPath: typeof s.cvPath === "string" && s.cvPath !== "" ? s.cvPath : base.cvPath,
       portrait: image(s.portrait, base.portrait),
-      portrait2: image(s.portrait2, base.portrait2),
+      homeImages: base.homeImages.map((fallbackImage, i) =>
+        image(Array.isArray(s.homeImages) ? s.homeImages[i] : undefined, fallbackImage),
+      ),
+      aboutImage: image(s.aboutImage, base.aboutImage),
       socials: list(s.socials, base.socials),
     },
     navLinks: list(incoming.navLinks, fallback.navLinks),
