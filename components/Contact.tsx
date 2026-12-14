@@ -1,6 +1,7 @@
 import { getSite } from "@/lib/api";
 import { Reveal } from "./Motion";
 import { SocialLinks } from "./SocialLinks";
+import { MessageForm } from "./MessageForm";
 import { Container } from "./ui";
 
 export async function Contact() {
@@ -21,6 +22,10 @@ export async function Contact() {
             </li>
           ))}
         </ul>
+        <div className="mt-16 max-w-3xl">
+          <h3 className="mb-6 font-display text-3xl font-extrabold tracking-tight md:text-4xl">Leave a message</h3>
+          <MessageForm email={site.email} />
+        </div>
         <div className="mt-14 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <a
             href={`mailto:${site.email}`}

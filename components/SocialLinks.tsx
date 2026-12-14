@@ -1,21 +1,21 @@
 import { getSite } from "@/lib/api";
 
-/** Renders real links when a URL is set in the admin, otherwise an honest "soon" label. */
+/** Renders only the social links that have a URL set in the admin; empty ones stay hidden. */
 export async function SocialLinks({ className = "" }: { className?: string }) {
   const { site } = await getSite();
+  const links = site.socials.filter((s) => s.url);
+
+  if (links.length === 0) {
+    return null;
+  }
+
   return (
     <ul className={`flex flex-wrap gap-x-6 gap-y-2 ${className}`}>
-      {site.socials.map((s) => (
+      {links.map((s) => (
         <li key={s.label}>
-          {s.url ? (
-            <a href={s.url} target="_blank" rel="noopener noreferrer" className="link-arrow">
-              {s.label}
-            </a>
-          ) : (
-            <span className="text-sm opacity-60" title="Link coming soon">
-              {s.label} <span className="text-xs">(soon)</span>
-            </span>
-          )}
+          <a href={s.url ?? undefined} target="_blank" rel="noopener noreferrer" className="link-arrow">
+            {s.label}
+          </a>
         </li>
       ))}
     </ul>
