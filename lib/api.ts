@@ -18,6 +18,14 @@ export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/,
 /** Max time to wait for the API before treating it as unreachable and falling back to local data. */
 const REQUEST_TIMEOUT_MS = 5000;
 
+/**
+ * Cache lifetimes. A failed API call is served from local fallback data, so it must only be cached very
+ * briefly: otherwise one timeout/5xx pins the default (non-backend) content, including images, for the
+ * whole success lifetime. `expire` stays above 5 minutes so Next doesn't treat the entry as short-lived.
+ */
+const CACHE_OK = { revalidate: 300, expire: 3600 };
+const CACHE_FAILED = { revalidate: 15, expire: 600 };
+
 type ApiResult = { ok: true; data: unknown } | { ok: false; status: number };
 
 async function request(path: string): Promise<ApiResult> {
@@ -43,36 +51,36 @@ async function request(path: string): Promise<ApiResult> {
 export async function getSite(): Promise<SiteData> {
   "use cache";
   cacheTag("site");
-  cacheLife({ revalidate: 300, expire: 3600 });
 
   const res = await request("/site");
+  cacheLife(res.ok ? CACHE_OK : CACHE_FAILED);
   return res.ok ? mergeSite(siteFallback, res.data) : siteFallback;
 }
 
 export async function getProjects(): Promise<Project[]> {
   "use cache";
   cacheTag("projects");
-  cacheLife({ revalidate: 300, expire: 3600 });
 
   const res = await request("/projects");
+  cacheLife(res.ok ? CACHE_OK : CACHE_FAILED);
   return res.ok && Array.isArray(res.data) ? (res.data as Project[]) : projects;
 }
 
 export async function getTravelStories(): Promise<TravelStory[]> {
   "use cache";
   cacheTag("articles");
-  cacheLife({ revalidate: 300, expire: 3600 });
 
   const res = await request("/travel");
+  cacheLife(res.ok ? CACHE_OK : CACHE_FAILED);
   return res.ok && Array.isArray(res.data) ? (res.data as TravelStory[]) : travelStories.filter((s) => !s.draft);
 }
 
 export async function getNotes(): Promise<Note[]> {
   "use cache";
   cacheTag("articles");
-  cacheLife({ revalidate: 300, expire: 3600 });
 
   const res = await request("/notes");
+  cacheLife(res.ok ? CACHE_OK : CACHE_FAILED);
   return res.ok && Array.isArray(res.data) ? (res.data as Note[]) : notes.filter((n) => !n.draft);
 }
 
@@ -80,9 +88,10 @@ export async function getNotes(): Promise<Note[]> {
 export async function getTravelStory(slug: string): Promise<TravelStory | undefined> {
   "use cache";
   cacheTag("articles");
-  cacheLife({ revalidate: 300, expire: 3600 });
 
   const res = await request(`/travel/${encodeURIComponent(slug)}`);
+  // A 404 is a real answer (hidden/unknown), so it caches normally; only transport/5xx failures are short.
+  cacheLife(res.ok || res.status === 404 ? CACHE_OK : CACHE_FAILED);
   if (res.ok) return res.data as TravelStory;
   if (res.status === 404) return undefined;
   return travelStories.find((s) => s.slug === slug && !s.draft);
@@ -91,9 +100,10 @@ export async function getTravelStory(slug: string): Promise<TravelStory | undefi
 export async function getNote(slug: string): Promise<Note | undefined> {
   "use cache";
   cacheTag("articles");
-  cacheLife({ revalidate: 300, expire: 3600 });
 
   const res = await request(`/notes/${encodeURIComponent(slug)}`);
+  // A 404 is a real answer (hidden/unknown), so it caches normally; only transport/5xx failures are short.
+  cacheLife(res.ok || res.status === 404 ? CACHE_OK : CACHE_FAILED);
   if (res.ok) return res.data as Note;
   if (res.status === 404) return undefined;
   return notes.find((n) => n.slug === slug && !n.draft);

@@ -44,20 +44,31 @@ export function ZoomFrame({
   cursor?: boolean;
 }) {
   return (
+    // The observed element (outer) must never be clipped itself: a fully clipped element has no visible
+    // area, so IntersectionObserver (Chromium, esp. mobile) never reports it in view and the reveal
+    // never fires, leaving a blank box. The clip-path reveal runs on the inner element via variants.
     <motion.div
       className={`relative overflow-hidden ${className}`}
       data-cursor={cursor ? "view" : undefined}
-      initial={{ clipPath: "inset(0 0 100% 0)" }}
-      whileInView={{ clipPath: "inset(0 0 0% 0)" }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-60px 0px" }}
     >
       <motion.div
         className="absolute inset-0"
-        whileHover={{ scale: 1.05 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        variants={{
+          hidden: { clipPath: "inset(0 0 100% 0)" },
+          visible: { clipPath: "inset(0 0 0% 0)" },
+        }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
       >
-        {children}
+        <motion.div
+          className="absolute inset-0"
+          whileHover={{ scale: 1.05 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {children}
+        </motion.div>
       </motion.div>
     </motion.div>
   );
