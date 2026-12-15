@@ -17,7 +17,7 @@ export function SectionHeading({
   return (
     <Reveal className="mb-10 md:mb-14">
       <p className="label mb-5">{label}</p>
-      <h2 className="font-display text-[clamp(2.5rem,8vw,7rem)] font-extrabold leading-[0.95] tracking-tight">
+      <h2 className="break-words font-display text-[clamp(2rem,8vw,7rem)] font-extrabold leading-[0.95] tracking-tight">
         {title}
       </h2>
       {children && <p className="mt-6 max-w-xl text-lg text-muted-foreground">{children}</p>}
@@ -40,7 +40,7 @@ export function PageHeader({ label, title, children }: { label: string; title: s
   return (
     <Container className="pb-12 pt-36 md:pb-20 md:pt-48">
       <p className="label mb-5">{label}</p>
-      <h1 className="font-display text-[clamp(3rem,11vw,9rem)] font-extrabold leading-[0.92] tracking-tight">
+      <h1 className="break-words font-display text-[clamp(1.75rem,9vw,7.5rem)] font-extrabold leading-[0.92] tracking-tight">
         {title}
       </h1>
       {children && <p className="mt-8 max-w-2xl text-lg text-muted-foreground">{children}</p>}

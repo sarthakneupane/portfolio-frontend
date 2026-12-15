@@ -28,14 +28,14 @@ export function TravelGrid({
 
   return (
     <div>
-      <div role="group" aria-label="Filter travel stories" className="mb-12 flex flex-wrap gap-2">
+      <div role="group" aria-label="Filter travel stories" className="-mx-5 mb-12 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
         {filters.map((f) => (
           <button
             key={f}
             type="button"
             aria-pressed={active === f}
             onClick={() => setActive(f)}
-            className={`min-h-11 border px-5 text-xs font-medium tracking-[0.14em] uppercase transition-colors ${
+            className={`min-h-11 shrink-0 whitespace-nowrap border px-5 text-xs font-medium tracking-[0.14em] uppercase transition-colors ${
               active === f
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border hover:border-foreground"
