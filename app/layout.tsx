@@ -10,6 +10,7 @@ import { getSite } from "@/lib/api";
 const syne = Syne({ variable: "--font-syne", subsets: ["latin"], weight: ["600", "800"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["300", "400", "500"] });
 
+
 export async function generateMetadata(): Promise<Metadata> {
   const { site } = await getSite();
   return {
