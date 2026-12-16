@@ -13,11 +13,13 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["30
 
 export async function generateMetadata(): Promise<Metadata> {
   const { site } = await getSite();
-  // Browser-tab icon: the About-page portrait from the backend (falls back to public/favicon.ico when absent).
-  const iconSrc = [site.aboutImage.src, site.portrait.src].find((src): src is string => !!src && /^https?:\/\//i.test(src));
   return {
     metadataBase: new URL(site.url),
-    icons: iconSrc ? { icon: [{ url: iconSrc }], shortcut: iconSrc, apple: iconSrc } : { icon: "/favicon.ico" },
+    // Square portrait served from our own origin (Google and browsers need a square, same-site icon).
+    icons: {
+      icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/site-icon", type: "image/png", sizes: "192x192" }],
+      apple: "/site-icon",
+    },
     title: { default: site.title, template: `%s — ${site.name}` },
     description: site.description,
     alternates: { canonical: "/" },

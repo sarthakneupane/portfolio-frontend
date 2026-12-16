@@ -29,6 +29,9 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  async rewrites() {
+    return [{ source: "/favicon.ico", destination: "/site-icon" }];
+  },
   images: {
     remotePatterns: remoteImagePatterns(),
     // Next 16 refuses to optimise images from local addresses; the local Laravel dev server needs this.
